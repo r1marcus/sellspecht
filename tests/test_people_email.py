@@ -1,6 +1,8 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 from pathlib import Path
 
+import pytest
+
 from sellspecht.people import repo
 from sellspecht.people.email import DnsMx, MxTemporary, verify_person
 from sellspecht.profile.loader import load_profile
@@ -189,13 +191,14 @@ class _MxRec:
 
 
 def test_dnsmx_logic_with_fake_resolver():
+    pytest.importorskip("dns")  # optionales Extra (people)
     import dns.exception
     import dns.resolver
+
     assert DnsMx(FakeResolver(mx=[_MxRec("mail.muster.de.")])).has_mx("muster.de") is True
     assert DnsMx(FakeResolver(mx=[_MxRec(".")])).has_mx("muster.de") is False  # Null-MX
     assert DnsMx(FakeResolver(a=["1.2.3.4"])).has_mx("muster.de") is True  # implizites MX über A-Eintrag
     assert DnsMx(FakeResolver()).has_mx("muster.de") is False
     assert DnsMx(FakeResolver(exc=dns.resolver.NXDOMAIN())).has_mx("muster.de") is False
-    import pytest
     with pytest.raises(MxTemporary):
         DnsMx(FakeResolver(exc=dns.exception.Timeout())).has_mx("muster.de")
