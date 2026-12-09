@@ -74,3 +74,17 @@ tiktok.com
 quora.com
 stackoverflow.com
 github.com
+# Wörterbücher, Lexika, Bildungsportale
+pons.com
+duden.de
+leo.org
+dict.cc
+linguee.de
+linguee.com
+dwds.de
+wortbedeutung.info
+wiktionary.org
+openthesaurus.de
+woxikon.de
+gabler.de
+bpb.de
