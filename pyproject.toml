@@ -1,0 +1,75 @@
+[project]
+name = "sellspecht"
+version = "0.1.0"
+description = "Deutsche Open-Source-Akquise-Pipeline: Firmen finden, bewerten, ansprechen"
+readme = "README.md"
+license = "AGPL-3.0-or-later"
+authors = [
+    { name = "Rüb Studio / Rueb Holding UG (haftungsbeschränkt)" }
+]
+keywords = ["sellspecht", "akquise", "vertrieb", "lead-generation", "b2b", "crm", "impressum", "searxng", "open-source"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "Natural Language :: German",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Office/Business",
+]
+requires-python = ">=3.12"
+dependencies = [
+    "httpx>=0.29.0",
+    "pydantic>=2",
+    "pydantic-settings>=2.16.4",
+    "pyyaml>=6.0.4",
+    "selectolax>=1.0.2",
+    "sqlalchemy>=2",
+    "typer>=0.29.3",
+]
+
+[project.urls]
+Homepage = "https://github.com/r1marcus/sellspecht"
+Repository = "https://github.com/r1marcus/sellspecht"
+Issues = "https://github.com/r1marcus/sellspecht/issues"
+Changelog = "https://github.com/r1marcus/sellspecht/blob/main/CHANGELOG.md"
+
+[project.scripts]
+sellspecht = "sellspecht.cli:app"
+
+[project.optional-dependencies]
+email = ["dnspython>=2.7"]
+dashboard = ["fastapi>=0.115", "jinja2>=3.1", "python-multipart>=0.0.9", "uvicorn>=0.30"]
+mcp = ["mcp>=1.2"]
+linkedin = ["playwright>=1.49"]
+
+[build-system]
+requires = ["uv_build>=0.10.12,<0.11.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+    "respx>=0.23.1",
+    "ruff>=0.8",
+    "httpx>=0.29.0",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+markers = ["pinning: echtes IP-Pinning im Test aktiv lassen"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W"]
+# Bestehender Code wird nicht angefasst (parallele Entwicklung); Regeln hier angepasst.
+ignore = ["E501", "E741", "F541"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["F401"]

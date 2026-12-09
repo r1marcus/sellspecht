@@ -1,0 +1,17 @@
+# Sellspecht
+
+> Deutsche Open-Source-Pipeline für B2B-Akquise (Python, AGPL-3.0-or-later): findet passende Firmen, liest Website und Impressum, erkennt Anlässe (Stellenanzeigen, News), bewertet nachvollziehbar (Fit × Anlass), findet Entscheider und bereitet Ansprache per E-Mail/LinkedIn vor – gesendet wird nur nach menschlicher Freigabe. Läuft lokal mit SQLite und dem eigenen Claude-Abo.
+
+## Für Agenten
+- [AGENTS.md](AGENTS.md): Einrichtung und Bedienung Schritt für Schritt, Regeln
+- [CLAUDE.md](CLAUDE.md): Claude-Code-Skills und MCP
+
+## Doku
+- [README](README.md): Überblick, Schnellstart, Haftungshinweis
+- [Funktionsweise](docs/funktionsweise.md): Prioritätsleiter, Bewertung, Sicherheit
+- [Fehlerbehebung](docs/fehlerbehebung.md)
+- [Roadmap](docs/ROADMAP.md)
+- [Beispielprofil](profiles/beispiel.yaml)
+
+## Entwickeln
+- [CONTRIBUTING](CONTRIBUTING.md), [Verträge für Erweiterungen](docs/design/vertraege.md)

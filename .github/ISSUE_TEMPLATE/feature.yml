@@ -1,0 +1,21 @@
+name: Funktion vorschlagen / Feature request
+description: Eine Idee für eine neue Funktion
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Welches Problem willst du lösen?
+    validations:
+      required: true
+  - type: textarea
+    id: vorschlag
+    attributes:
+      label: Dein Vorschlag
+      description: Passt es als Plugin (`sellspecht/<paket>/register.py`)? Siehe CONTRIBUTING.md.
+    validations:
+      required: true
+  - type: textarea
+    id: alternativen
+    attributes:
+      label: Alternativen

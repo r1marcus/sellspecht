@@ -1,0 +1,13 @@
+# Einfachmodus: lokale Websuche für Sellspecht. Start: docker compose up -d
+# Erreichbar nur auf diesem Rechner (127.0.0.1:8888).
+services:
+  searxng:
+    image: searxng/searxng:2026.12.4-e734a72f5
+    container_name: sellspecht-searxng
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8888:8080"
+    environment:
+      SEARXNG_SECRET: ${SEARXNG_SECRET:?SEARXNG_SECRET fehlt – zuerst `uv run sellspecht setup` ausführen}
+    volumes:
+      - ./deploy/searxng/settings.yml:/etc/searxng/settings.yml:ro

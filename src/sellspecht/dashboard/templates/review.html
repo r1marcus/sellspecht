@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}Freigabe-Warteschlange – Sellspecht{% endblock %}
+{% block body %}
+<h1>Freigabe-Warteschlange</h1>
+<div class="note">Nur Ansicht. Freigabe über <code>sellspecht review</code>.</div>
+<table><tr><th>Firma</th><th>Person</th><th>Kanal / Schritt</th><th>Text</th></tr>
+{% for m in rows %}<tr><td><a href="/companies/{{ m.company_id|urlencode }}">{{ m.company_name }}</a></td><td>{{ m.full_name }}<br><span class="muted">{{ m.email or "" }}</span></td><td>{{ m.channel }} / {{ m.step }}</td><td>{% if m.subject %}<b>{{ m.subject }}</b><br>{% endif %}<pre>{{ m.body }}</pre></td></tr>
+{% else %}<tr><td colspan="4" class="muted">Nichts zur Freigabe.</td></tr>{% endfor %}</table>
+{% endblock %}

@@ -1,0 +1,29 @@
+name: Fehler melden / Bug report
+description: Etwas funktioniert nicht wie erwartet
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Bitte keine echten Firmen-, Personen- oder Zugangsdaten posten. Sicherheitslücken bitte nicht hier, sondern über SECURITY.md melden.
+  - type: textarea
+    id: was
+    attributes:
+      label: Was ist passiert?
+      description: Erwartetes und tatsächliches Verhalten.
+    validations:
+      required: true
+  - type: textarea
+    id: schritte
+    attributes:
+      label: Schritte zum Nachstellen
+      description: Befehle, Profil-Ausschnitt (anonymisiert), Ausgabe von `sellspecht doctor`.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version und Umgebung
+      description: Sellspecht-Version, Python-Version, Betriebssystem, Sprachmodell (claude_cli / openai).
+    validations:
+      required: true

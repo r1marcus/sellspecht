@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Übersicht – Sellspecht{% endblock %}
+{% block body %}
+<h1>Übersicht</h1>
+<h2>Firmen je Status</h2>
+{% if counts %}<table><tr>{% for k in counts %}<th>{{ k }}</th>{% endfor %}</tr>
+<tr>{% for k, v in counts.items() %}<td><a href="/companies?status={{ k|urlencode }}">{{ v }}</a></td>{% endfor %}</tr></table>
+{% else %}<p class="muted">Noch keine Firmen.</p>{% endif %}
+<h2>Vorrat</h2>
+{% if stock %}<p>{{ "%.1f"|format(stock[0]) }} Tage (Ziel ≥ {{ stock[1] }})</p>{% else %}<p class="muted">Kein Profil geladen.</p>{% endif %}
+<p>Nachrichten zur Freigabe: <a href="/review">{{ pending }}</a></p>
+<h2>Letzte Läufe</h2>
+<table><tr><th>Zeit</th><th>Status</th><th>Aktion</th><th>Grund</th></tr>
+{% for r in runs %}<tr><td>{{ r.finished_at|dt }}</td><td class="{{ r.status }}">{{ {"ok": "ok", "skipped": "übersprungen", "red": "rot"}.get(r.status, r.status) }}</td><td>{{ r.phase }}/{{ r.action }}</td><td>{{ r.reason }}</td></tr>
+{% else %}<tr><td colspan="4" class="muted">Keine Läufe.</td></tr>{% endfor %}</table>
+<h2>Letzte Ereignisse</h2>
+<table><tr><th>Zeit</th><th>Art</th><th>Einordnung</th><th>Firma</th></tr>
+{% for e in events %}<tr><td>{{ e.occurred_at|dt }}</td><td>{{ e.kind }}</td><td>{{ e.sentiment or "–" }}</td><td>{% if e.company_id %}<a href="/companies/{{ e.company_id|urlencode }}">öffnen</a>{% endif %}</td></tr>
+{% else %}<tr><td colspan="4" class="muted">Keine Ereignisse.</td></tr>{% endfor %}</table>
+{% endblock %}

@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Sperrliste – Sellspecht{% endblock %}
+{% block body %}
+<h1>Sperrliste</h1>
+{% if error %}<p class="red">{{ error }}</p>{% endif %}
+<form method="post" action="/suppressions">
+<input type="hidden" name="csrf" value="{{ csrf }}">
+<select name="kind"><option value="domain">Domain</option><option value="email">E-Mail</option><option value="linkedin">LinkedIn</option></select>
+<input name="value" placeholder="Wert" required><input name="reason" placeholder="Grund"><button>Sperren</button></form>
+<table><tr><th>Art</th><th>Wert</th><th>Grund</th><th>Seit</th></tr>
+{% for s in rows %}<tr><td>{{ s.kind }}</td><td>{{ s.value }}</td><td>{{ s.reason or "" }}</td><td>{{ s.created_at|dt }}</td></tr>
+{% else %}<tr><td colspan="4" class="muted">Leer.</td></tr>{% endfor %}</table>
+<p class="muted">Einträge lassen sich hier nicht entfernen.</p>
+{% endblock %}

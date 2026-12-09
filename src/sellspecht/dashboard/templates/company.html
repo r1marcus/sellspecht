@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}{{ company.name }} – Sellspecht{% endblock %}
+{% block body %}
+<h1>{{ company.name }}</h1>
+<p>{% set u = company.website|url %}{% if u %}<a href="{{ u }}" rel="noreferrer noopener">{{ company.website }}</a>{% else %}{{ company.website or "" }}{% endif %}
+ · {{ company.postal_code or "" }} {{ company.city or "" }} · Status {{ company.status }}</p>
+{% if company.description %}<p class="muted">{{ company.description }}</p>{% endif %}
+<h2>Bewertung</h2>
+{% if score %}
+<p>Fit {{ score.fit }} · Anlass {{ score.intent }} · Priorität {{ score.priority }} (Profil {{ score.profile_version }}, {{ score.computed_at|dt }})</p>
+{% set bd = score.breakdown %}
+{% if bd.note %}<p class="red">{{ bd.note }}</p>{% endif %}
+<table><tr><th>Komponente</th><th>Zeile</th><th>Punkte</th><th>Beleg</th></tr>
+{% for k, v in (bd.fit or {}).items() if v is mapping and "points" in v %}<tr><td>{{ k }}</td><td>{{ v.label }}</td><td>{{ v.points }}</td><td>{{ v.evidence or "" }}</td></tr>{% endfor %}
+{% for d in (bd.fit or {}).get("deductions", []) %}<tr><td>Abzug</td><td>{{ d.label }}</td><td>{{ d.points }}</td><td>{{ d.evidence or "" }}</td></tr>{% endfor %}
+</table>
+{% else %}<p class="muted">Noch nicht bewertet.</p>{% endif %}
+<h2>Signale</h2>
+<table><tr><th>Signal</th><th>Wert</th><th>Sicherheit</th><th>Beleg</th><th>Stand</th></tr>
+{% for o in observations %}<tr><td>{{ o.signal_code }}</td><td>{{ o.value }}</td><td>{{ o.confidence }}</td><td>{% set e = o.evidence_url|url %}{% if e %}<a href="{{ e }}" rel="noreferrer noopener">{{ e }}</a>{% elif o.evidence_url %}{{ o.evidence_url }} <span class="muted">(kein http-Link)</span>{% endif %}</td><td>{{ o.observed_at|dt }}</td></tr>
+{% else %}<tr><td colspan="5" class="muted">Keine Signale.</td></tr>{% endfor %}</table>
+<h2>Personen und Nachrichten</h2>
+{% for p in people %}<h3>{{ p.full_name }} <span class="muted">{{ p.role or "" }} · {{ p.email or "" }} · Status {{ p.status }}</span></h3>
+<table><tr><th>Kanal</th><th>Schritt</th><th>Status</th><th>Text</th></tr>
+{% for m in p.messages %}<tr><td>{{ m.channel }}</td><td>{{ m.step }}</td><td>{{ m.status }}</td><td><pre>{{ m.body }}</pre></td></tr>
+{% else %}<tr><td colspan="4" class="muted">Keine Nachrichten.</td></tr>{% endfor %}</table>
+{% else %}<p class="muted">Keine Personen.</p>{% endfor %}
+<h2>Ereignisse</h2>
+<table><tr><th>Zeit</th><th>Kanal</th><th>Art</th><th>Einordnung</th><th>Text</th></tr>
+{% for e in events %}<tr><td>{{ e.occurred_at|dt }}</td><td>{{ e.channel }}</td><td>{{ e.kind }}</td><td>{{ e.sentiment or "–" }}</td><td><pre>{{ e.body or "" }}</pre></td></tr>
+{% else %}<tr><td colspan="5" class="muted">Keine Ereignisse.</td></tr>{% endfor %}</table>
+{% endblock %}
