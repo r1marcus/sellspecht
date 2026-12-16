@@ -189,12 +189,15 @@ def setup() -> None:
     mine, example = Path("profiles/mein-profil.yaml"), Path("profiles/beispiel.yaml")
     if mine.exists():
         typer.echo(f"– {mine} existiert bereits und bleibt unverändert")
-    elif example.exists():
-        shutil.copyfile(example, mine)
-        typer.echo(f"✓ {mine} aus dem Beispiel angelegt – jetzt an dein Angebot anpassen")
     else:
-        typer.echo(f"✗ {example} nicht gefunden – im Repo-Verzeichnis ausführen")
-        raise typer.Exit(1)
+        if not example.exists():  # außerhalb des Repos (pip/uvx): Vorlage aus dem Paket
+            from importlib.resources import files
+
+            example.parent.mkdir(parents=True, exist_ok=True)
+            example.write_text(files("sellspecht.profile").joinpath("beispiel.yaml").read_text("utf-8"),
+                               encoding="utf-8")
+        shutil.copyfile(example, mine)
+        typer.echo(f"✓ {mine} aus dem Beispiel angelegt – jetzt an Ihr Angebot anpassen")
     typer.echo("Weiter: docker compose up -d  →  uv run sellspecht doctor")
 
 

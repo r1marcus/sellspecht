@@ -1,0 +1,29 @@
+name: Release
+
+# Veröffentlicht auf PyPI, sobald auf GitHub ein Release veröffentlicht wird.
+# Trusted Publishing (OIDC): kein Token im Repo. Einmalig auf pypi.org einrichten:
+# Projekt "sellspecht", Owner r1marcus, Repo sellspecht, Workflow release.yml, Environment pypi.
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: read
+
+jobs:
+  pypi:
+    runs-on: ubuntu-latest
+    environment: pypi
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - uses: astral-sh/setup-uv@d0cc045d04ccac9d8b7881df0226f9e82c39688e # v6.8.0
+        with:
+          python-version: "3.12"
+      - name: Tests
+        run: uv sync --frozen && uv run pytest -q
+      - name: Bauen
+        run: uv build
+      - name: Auf PyPI veröffentlichen
+        run: uv publish --trusted-publishing always

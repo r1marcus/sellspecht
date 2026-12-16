@@ -1,0 +1,156 @@
+# Beispielprofil – ausgedachte Firma. Kopieren und an dein Angebot anpassen.
+version: "beispiel-1"
+name: "Musterwerk Software GmbH"
+offer: >
+  Software für Wartungs- und Serviceplanung im Maschinen- und Anlagenbau: Serviceeinsätze planen,
+  Ersatzteile disponieren, Wartungsverträge abrechnen.
+language: de
+
+fit:
+  components:
+    - id: branche
+      label: Branche
+      kind: llm_choice
+      default_row: sonstige
+      rows:
+        - {id: maschinenbau, label: "Maschinen- und Sondermaschinenbau", points: 30}
+        - {id: anlagenbau, label: "Anlagenbau, Förder- und Antriebstechnik", points: 28}
+        - {id: lohnfertigung, label: "Lohnfertigung, Metallbearbeitung, Zerspanung", points: 15}
+        - {id: sonstige, label: "Sonstiges produzierendes Unternehmen", points: 8}
+        - {id: it_dienstleister, label: "IT-Dienstleister, Softwarehaus, Beratung (Wettbewerb)", points: 0,
+           hint: "baut oder verkauft selbst Software"}
+    - id: groesse
+      label: Mitarbeiterzahl
+      kind: employees
+      default_row: unbekannt
+      rows:
+        - {id: klein, label: "unter 20", points: 5, min: 0, max: 19}
+        - {id: mittel, label: "20–99", points: 15, min: 20, max: 99}
+        - {id: kern, label: "100–999", points: 25, min: 100, max: 999}
+        - {id: gross, label: "ab 1000", points: 10, min: 1000}
+        - {id: unbekannt, label: "unbekannt", points: 10}
+    - id: bedarf
+      label: Erkennbarer Bedarf
+      kind: llm_choice
+      default_row: kein_hinweis
+      rows:
+        - {id: service, label: "Eigener Kundendienst, Service oder Ersatzteilgeschäft", points: 25}
+        - {id: anlagen_im_feld, label: "Viele Anlagen beim Kunden im Einsatz (Wartungsbedarf)", points: 20}
+        - {id: kein_hinweis, label: "Kein Hinweis", points: 5}
+    - id: region
+      label: Region
+      kind: region
+      default_row: unbekannt
+      rows:
+        - {id: sued, label: "Süddeutschland (PLZ 7/8)", points: 20, countries: [DE], postal_prefixes: ["7", "8"]}
+        - {id: de, label: "Übriges Deutschland", points: 14, countries: [DE]}
+        - {id: dach, label: "Österreich, Schweiz", points: 12, countries: [AT, CH]}
+        - {id: unbekannt, label: "Standort unbekannt", points: 10}
+        - {id: ausland, label: "Sonstiges Ausland", points: 0, countries: ["*"]}
+  hard_rules:
+    - id: ausserhalb_region
+      when_component: region
+      max_points: 0
+      note: "außerhalb des Zielmarkts"
+  deductions:
+    - {id: insolvent, label: "Insolvent oder aufgelöst", points: -100}
+    - {id: haendler, label: "Reiner Händler ohne eigene Fertigung", points: -20}
+
+signals:
+  stelle_service:
+    description: "Stellenanzeige im Service/Kundendienst (Servicetechniker, Serviceleitung, Ersatzteile)"
+    weight: 0.8
+  stelle_digitalisierung:
+    description: "Stellenanzeige für Digitalisierung, IT-Projekte, ERP/Software-Einführung"
+    weight: 0.6
+  news_digitalisierung:
+    description: "Meldung, dass die Firma Digitalisierung oder Serviceprozesse modernisiert"
+    weight: 0.5
+  ki_initiative:
+    description: "Firma beschäftigt sich öffentlich mit KI (Projekt, Initiative, Vortrag)"
+    weight: 0.5
+  stellenabbau:
+    description: "Stellenabbau oder Sparprogramm (Kostendruck → Effizienzargument)"
+    weight: 0.4
+  wachstum:
+    description: "Neuer Standort, Erweiterung, deutliches Wachstum"
+    weight: 0.4
+    half_life_days: 120
+  insolvenz:
+    description: "Insolvenzverfahren oder Auflösung"
+    weight: 0
+    kind: exclude
+
+discovery:
+  queries:
+    - "Sondermaschinenbau Kundendienst Baden-Württemberg"
+    - "Maschinenbau Ersatzteilservice Bayern Hersteller"
+    - "Anlagenbau Service weltweit Mittelstand Süddeutschland"
+  weekly_quota: 50
+  min_stock_days: 5
+
+priority:
+  intent_floor: 0.5
+  min_fit_for_stock: 50
+
+# Stufe 2: Wen suchen wir in den Firmen? Punkte 0-100 = Gewicht der Rolle für unser Angebot.
+personas:
+  roles:
+    - id: geschaeftsfuehrung
+      label: "Geschäftsführung / Inhaber"
+      keywords: ["Geschäftsführer", "Geschäftsführung", "Inhaber", "Managing Director", "CEO", "Vorstand"]
+      decision_level: gf
+      points: 70
+    - id: service_leitung
+      label: "Leitung Service / Kundendienst"
+      keywords: ["Leiter Service", "Leiterin Service", "Leiter Kundendienst", "Serviceleiter", "Head of Service",
+                 "Leitung Service", "Leitung Kundendienst"]
+      decision_level: bereichsleitung
+      points: 80
+    - id: technik_it_leitung
+      label: "Leitung Technik / IT / Digitalisierung"
+      keywords: ["Technischer Leiter", "Leiter IT", "Leiter Digitalisierung", "Head of", "CTO", "CIO",
+                 "Leiter Technik"]
+      decision_level: bereichsleitung
+      points: 60
+    - id: service_fach
+      label: "Service-Fachkraft"
+      keywords: ["Servicetechniker", "Disponent", "Ersatzteil"]
+      decision_level: fach
+      points: 30
+  exclude_keywords: ["Azubi", "Auszubildende", "Werkstudent", "Praktikant", "Assistenz"]
+  min_email_score: 40
+  recheck_days: 30
+
+# Ansprache (Stufe 3/4). Ohne diesen Abschnitt wird nichts geschrieben oder gesendet.
+# Freigabe: Standard ist überall "human". "qc" ist nur für LinkedIn-Follow-ups (fu1, fu2) erlaubt;
+# Erstnachrichten, Vernetzungsanfragen und jede E-Mail gibt immer ein Mensch frei.
+outreach:
+  sender:
+    name: "Erika Muster"
+    company: "Musterwerk Software GmbH"
+    signature: |
+      Erika Muster
+      Geschäftsführerin
+      Musterwerk Software GmbH
+      Telefon +49 711 000000
+  tone:
+    salutation_herr: "Sehr geehrter Herr {last_name}"
+    salutation_frau: "Sehr geehrte Frau {last_name}"
+    salutation_unknown: "Guten Tag {first_name} {last_name}"
+    closing: "Mit freundlichen Grüßen"
+  value_proposition: >
+    Serviceeinsätze und Ersatzteile in einem Werkzeug planen – weniger Telefonate, schnellere Einsätze.
+  cta: "Hätten Sie in den nächsten Wochen 20 Minuten für ein kurzes Gespräch?"
+  forbidden_words: ["revolutionär", "Gamechanger", "kostenlos", "garantiert"]
+  allowed_links: ["musterwerk.de"]
+  channels: [linkedin, email]       # Reihenfolge = Vorrang
+  min_person_score: 50
+  followup_days: [7, 14]            # fu1 7 Tage nach der Erstnachricht, fu2 14 Tage nach fu1
+  daily_limits: {email: 20, linkedin: 20, linkedin_connect: 15}
+  send_window: {weekdays: [0, 1, 2, 3, 4], start: "08:30", end: "17:30", timezone: "Europe/Berlin"}
+  approval:
+    linkedin: {fu1: qc, fu2: qc}    # alles andere: human
+  email_footer: |
+    Musterwerk Software GmbH · Musterstraße 1 · 70173 Stuttgart
+    Amtsgericht Stuttgart HRB 000000 · Geschäftsführerin: Erika Muster
