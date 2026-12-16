@@ -148,6 +148,7 @@ nur nach, wenn der Vorrat knapp wird, und hält die Wochenquote aus dem Profil e
 | „Was wartet auf mich?“ | Anzahl zur Freigabe nennen, `sellspecht review` empfehlen (macht die Person) |
 | „Zeig mir das Dashboard“ | `uv sync --extra dashboard`, dann `uv run sellspecht dashboard` → http://127.0.0.1:8787 |
 | „Was lernt das System?“ | `sellspecht learn` – nur Vorschläge, nie automatisch anwenden |
+| „Ich will Feedback geben“ | Ablauf in `.claude/skills/feedback/SKILL.md`: fragen, FEEDBACK.md ohne Secrets/Daten, nach Zustimmung als GitHub-Issue |
 
 ## Weitere Doku
 
