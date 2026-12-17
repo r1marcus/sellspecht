@@ -3,9 +3,11 @@ name: Release
 # Veröffentlicht auf PyPI, sobald auf GitHub ein Release veröffentlicht wird.
 # Trusted Publishing (OIDC): kein Token im Repo. Einmalig auf pypi.org einrichten:
 # Projekt "sellspecht", Owner r1marcus, Repo sellspecht, Workflow release.yml, Environment pypi.
+# Danach Repo-Variable PYPI_PUBLISH=true setzen und den Workflow einmal von Hand starten.
 on:
   release:
     types: [published]
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -13,6 +15,7 @@ permissions:
 jobs:
   pypi:
     runs-on: ubuntu-latest
+    if: vars.PYPI_PUBLISH == 'true'
     environment: pypi
     permissions:
       id-token: write

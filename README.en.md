@@ -10,7 +10,9 @@ reads their website and legal notice (Impressum), detects triggers such as job a
 and scores every company transparently: does it fit, and is there a reason to talk right now?
 Later stages will contact decision makers via LinkedIn and email. Only what you approve is ever sent.
 
-> Status: early development (stage 1: find + score). The documentation is primarily in German.
+> Status: version 0.1.0, early development. Finding, scoring and contact discovery are tested in production;
+> email outreach (draft → QC → human approval → send) against a test mail server. LinkedIn, replies and the
+> dashboard are experimental. The documentation is primarily in German.
 
 ## What is different
 

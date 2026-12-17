@@ -10,8 +10,10 @@ liest ihre Website und ihr Impressum, erkennt Anlässe wie Stellenanzeigen, News
 und bewertet jede Firma nachvollziehbar: Passt sie? Gibt es gerade einen Grund für ein Gespräch?
 Später spricht es die Entscheider per LinkedIn und E-Mail an. Gesendet wird nur, was du freigibst.
 
-> Status: frühe Entwicklung. Finden, Bewerten und Entscheider-Suche sind im Echtbetrieb geprüft;
-> Ansprache, Antworten und Dashboard sind gebaut, aber noch experimentell (siehe [Roadmap](docs/ROADMAP.md)).
+> Status: Version 0.1.0, frühe Entwicklung. Finden, Bewerten und Entscheider-Suche sind im Echtbetrieb geprüft,
+> der E-Mail-Weg (Entwurf → Prüfung → Freigabe → Versand) gegen einen Test-Mailserver. LinkedIn, Antworten
+> und Dashboard sind gebaut, aber noch experimentell (siehe [Roadmap](docs/ROADMAP.md)).
+> Feedback: in Claude Code `/feedback` eintippen oder ein [Issue](https://github.com/r1marcus/sellspecht/issues) öffnen.
 
 ## Was es anders macht
 
